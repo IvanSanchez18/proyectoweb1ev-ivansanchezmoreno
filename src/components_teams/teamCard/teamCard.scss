@@ -1,0 +1,55 @@
+.team-card {
+  margin: 20px;
+  text-align: center;
+  border-radius: 14px;
+  width: 300px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-light);
+  border: 1px solid var(--border-light);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    border-color: var(--primary-orange);
+  }
+
+  .team-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-light);
+    margin: 0;
+    padding: 14px;
+    background: linear-gradient(90deg, var(--primary-orange), var(--primary-gold));
+    border-bottom: 3px solid var(--primary-gold);
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .team-images {
+    display: flex;
+    min-height: 180px;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 30px;
+    background: linear-gradient(135deg,
+        var(--main-color) 50%,
+        var(--secondary-color) 50%);
+
+    .team-image {
+      width: 100px;
+      height: auto;
+      object-fit: contain;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+  }
+}

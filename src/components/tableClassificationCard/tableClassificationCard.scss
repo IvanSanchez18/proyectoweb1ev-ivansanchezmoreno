@@ -1,0 +1,171 @@
+.table-classification-card {
+  margin-top: 12px;
+  border-radius: 10px;
+  height: 880px;
+  background-color: var(--bg-light-secondary);
+  border: 2px solid var(--border-light);
+  overflow: hidden;
+
+  thead {
+    background-color: var(--accent-dark);
+    color: var(--text-dark);
+    border-bottom: 2px solid var(--primary-orange);
+
+    th {
+      padding: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+
+      &:first-child {
+        width: 1px;
+        position: relative;
+      }
+    }
+  }
+
+  tbody tr {
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: var(--neutral-light);
+    }
+
+    td {
+      text-align: center;
+      padding: 4px;
+      font-size: 0.75rem;
+      color: var(--text-light);
+
+      &:first-child {
+        width: 1px;
+        position: relative;
+      }
+
+      img {
+        width: 25px;
+        object-fit: contain;
+      }
+    }
+  }
+
+  th,
+  td {
+    border: 1px solid var(--border-light);
+  }
+
+  tfoot {
+    background-color: var(--bg-light);
+    border-top: 2px solid var(--primary-orange);
+
+    td {
+      padding: 0;
+    }
+  }
+}
+
+.table-legend {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 20px;
+  padding: 10px;
+  background-color: var(--bg-light-secondary);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--text-light-secondary);
+}
+
+.legend-box {
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+}
+
+.legend-box.champions {
+  background-color: #0066ff;
+}
+
+.legend-box.europa {
+  background-color: #ff9900;
+}
+
+.legend-box.conference {
+  background-color: #66cc33;
+}
+
+.legend-box.descenso {
+  background-color: #ff3333;
+}
+
+tbody tr td .legend-box {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+}
+
+.team-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 100%;
+
+  img {
+    width: 22px;
+    object-fit: contain;
+    display: block;
+  }
+
+  span {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 768px) {
+  .table-classification-card {
+    height: auto;
+    font-size: 0.65rem;
+  }
+
+  .table-classification-card thead th {
+    font-size: 0.7rem;
+    padding: 2px;
+  }
+
+  .table-classification-card tbody td {
+    font-size: 0.65rem;
+    padding: 2px;
+  }
+
+  .table-classification-card tbody td img {
+    width: 18px;
+  }
+
+  .team-cell span {
+    font-size: 0.65rem;
+  }
+
+  .table-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .legend {
+    display: flex;
+    align-items: center;
+
+    flex: 0 0 45%;
+    justify-content: flex-start;
+  }
+}

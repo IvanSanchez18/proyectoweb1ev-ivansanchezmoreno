@@ -1,0 +1,36 @@
+@font-face {
+    font-family: 'Courier Prime';
+    src: url('/fonts/Courier_Prime/CourierPrime-Regular.ttf') format('truetype');
+    font-weight: 400;
+}
+
+@media print {
+    html body {
+        font-family: 'Courier Prime', monospace !important;
+        color: #000 !important;
+        background: #fff !important;
+    }
+
+    html body * {
+        font-family: inherit !important;
+    }
+
+    header,
+    footer,
+    nav,
+    button,
+    .btn,
+    .avatar-dropdown {
+        display: none !important;
+    }
+
+    * {
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+
+    body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}

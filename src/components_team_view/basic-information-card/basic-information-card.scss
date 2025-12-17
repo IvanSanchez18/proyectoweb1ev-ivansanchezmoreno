@@ -1,0 +1,47 @@
+img {
+    display: block;
+    width: 300px;
+    height: auto;
+}
+
+.basic-information-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 16px;
+
+    >img {
+        height: 180px;
+        width: auto;
+        flex: 0 0 auto;
+    }
+
+    .basic-information-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        min-width: 350px;
+        flex: 1 1 350px;
+        margin-left: 12px;
+
+        p,
+        a {
+            margin: 0;
+            color: rgb(0, 0, 0);
+        }
+
+        .basic-information-data {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+
+        }
+
+        .basic-information-data>* {
+            flex: 1 1 calc(33.33% - 16px);
+            min-width: 200px;
+        }
+    }
+}

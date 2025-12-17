@@ -1,0 +1,437 @@
+@font-face {
+  font-family: 'Roboto Mono';
+  src: url('/fonts/Roboto_Mono/RobotoMono-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Roboto Mono';
+  src: url('/fonts/Roboto_Mono/RobotoMono-Italic-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('/fonts/Courier_Prime/CourierPrime-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('/fonts/Courier_Prime/CourierPrime-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('/fonts/Courier_Prime/CourierPrime-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('/fonts/Courier_Prime/CourierPrime-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+* {
+  box-sizing: border-box;
+  text-decoration: none;
+  font-family: 'Roboto Mono';
+}
+
+:root {
+  --primary-gold: #FFD700;
+  --primary-orange: #FF8C00;
+  --accent-dark: #0F1419;
+  --accent-darker: #0A0E16;
+  --neutral-white: #FFFFFF;
+  --neutral-light: #F0F2F5;
+  --neutral-gray: #9CA3AF;
+  --neutral-dark: #1F2937;
+
+  --bg-light: #FFFFFF;
+  --bg-light-secondary: #F9FAFB;
+  --text-light: #1F2937;
+  --text-light-secondary: #6B7280;
+  --border-light: #E5E7EB;
+
+  --bg-dark: #0F1419;
+  --bg-dark-secondary: #1A1F2E;
+  --text-dark: #F3F4F6;
+  --text-dark-secondary: #D1D5DB;
+  --border-dark: #2D3748;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-light);
+  color: var(--text-light);
+}
+
+body.dark {
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background-color: var(--accent-dark);
+  border-bottom: 2px solid var(--primary-orange);
+  z-index: 10000;
+  transition: all 0.3s ease;
+
+  .navbar {
+    min-height: 80px;
+    padding: 0.5rem 1rem;
+
+    .navbar-brand img {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: scale(1.05);
+      }
+    }
+
+    .nav-link {
+      color: var(--text-dark);
+      font-weight: 600;
+      position: relative;
+      padding: 0.5rem 0.8rem;
+      transition: color 0.3s ease;
+
+      &:after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 2px;
+        width: 0%;
+        background-color: var(--primary-gold);
+        transition: width 0.3s ease;
+      }
+
+      &:hover {
+        color: var(--primary-gold);
+
+        &:after {
+          width: 100%;
+        }
+      }
+    }
+
+    .avatar {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary-gold);
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: scale(1.05);
+      }
+    }
+  }
+
+  .btn-hamburger {
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px;
+    cursor: pointer;
+    z-index: 12000;
+
+    &:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    .hamburger-lines {
+      width: 26px;
+      height: 3px;
+      background-color: var(--neutral-white);
+      border-radius: 2px;
+    }
+  }
+
+  .container-fluid {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .avatar {
+      position: relative;
+      z-index: 10500;
+      margin-left: auto;
+    }
+  }
+}
+
+.row-table {
+  display: flex;
+  justify-content: center;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+  padding: 12px;
+  height: auto;
+  align-items: center;
+}
+
+.stats-box {
+  background: var(--bg-light-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 1rem;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale(1.05);
+    border-color: var(--primary-orange);
+  }
+}
+
+.container-comparator {
+  position: relative;
+  background: url("https://www.lariojasinbarreras.org/wp-content/uploads/2017/11/1368177138_extras_mosaico_noticia_1_g_0.jpg") center/cover no-repeat;
+  width: 100%;
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 20, 25, 0.8);
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+footer {
+  width: 100%;
+  background-color: var(--accent-dark);
+  border-top: 2px solid var(--primary-orange);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: var(--text-dark);
+  transition: all 0.3s ease;
+}
+
+footer.dark {
+  background-color: var(--bg-dark-secondary);
+  color: var(--text-dark-secondary);
+  border-top: 2px solid var(--primary-gold);
+}
+
+footer .footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-bottom: 0.8rem;
+}
+
+footer .footer-links a {
+  color: var(--text-dark);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+footer .footer-links a:hover {
+  color: var(--primary-gold);
+}
+
+footer p {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.teams-view {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+header {
+  position: relative;
+
+  .navbar-collapse.show {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background-color: var(--accent-dark);
+    z-index: 11000;
+    padding: 1rem 0;
+    border-bottom: 2px solid var(--primary-orange);
+    transition: all 0.3s ease;
+  }
+
+  .navbar-collapse {
+    position: static;
+    width: auto;
+    background: none;
+    border: none;
+    padding: 0;
+  }
+
+  .navbar-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding-inline: 1rem;
+  }
+
+  .nav-item {
+    width: 100%;
+  }
+
+  .nav-link {
+    display: block;
+    width: 100%;
+    text-align: left;
+    color: var(--neutral-white);
+
+    &:hover {
+      color: var(--primary-gold);
+    }
+  }
+}
+
+
+header {
+  position: relative;
+
+  @media (min-width: 992px) {
+    .navbar-collapse {
+      position: static !important;
+      display: flex !important;
+      justify-content: center;
+      background: none;
+      border: none !important;
+      padding: 0;
+    }
+  }
+
+  @media (max-width: 991px) {
+    .navbar {
+      padding: 0.5rem 1rem;
+    }
+
+    .navbar-collapse.show {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      width: auto;
+      margin-left: -1rem;
+      margin-right: -1rem;
+      background-color: var(--accent-dark);
+      z-index: 11000;
+      padding: 1rem 0;
+      border-bottom: 2px solid var(--primary-orange);
+      display: block;
+    }
+  }
+}
+
+.collapse:not(.show) {
+  display: none;
+}
+
+.collapse.show {
+  display: block;
+}
+
+.players-view {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+
+.btn-login {
+  text-decoration: none;
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  color: var(--neutral-white);
+  background-color: var(--primary-orange);
+  border: 2px solid var(--primary-gold);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  text-align: center;
+
+  &:hover {
+    background-color: var(--primary-gold);
+    color: var(--accent-dark);
+    transform: scale(1.05);
+  }
+}
+
+.avatar-dropdown {
+  position: relative;
+  display: inline-block;
+
+  .avatar {
+    cursor: pointer;
+  }
+
+  .dropdown-menu {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background-color: var(--accent-dark);
+    border: 2px solid var(--primary-orange);
+    border-radius: 8px;
+    padding: 0.5rem 0;
+    min-width: 160px;
+    z-index: 12000;
+
+    .dropdown-item {
+      display: block;
+      width: 100%;
+      padding: 0.5rem 1rem;
+      color: var(--neutral-white);
+      text-align: left;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+
+      &:hover {
+        background-color: var(--primary-orange);
+        color: var(--accent-dark);
+      }
+    }
+  }
+}
